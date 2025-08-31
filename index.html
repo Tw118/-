@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مولّد البطاقات الوطنية</title>
+<style>
+  body {
+    font-family: "Cairo", sans-serif;
+    background: linear-gradient(to right, #e0f7fa, #f1f8e9);
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+  }
+  h1 {
+    color: #1b5e20;
+    margin-bottom: 10px;
+  }
+  h2 {
+    color: #388e3c;
+    margin-bottom: 20px;
+  }
+  input, button {
+    font-size: 18px;
+    padding: 10px;
+    margin: 5px;
+    border-radius: 8px;
+    border: 1px solid #1b5e20;
+  }
+  button {
+    background-color: #1b5e20;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  button:hover {
+    background-color: #388e3c;
+  }
+  .cards-container {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+  }
+  .card {
+    width: 90%;
+    max-width: 400px;
+    min-height: 200px;
+    border-radius: 15px;
+    position: relative;
+    background: linear-gradient(to bottom, #a5d6a7, #81c784);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+  }
+  .card.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .card h2 {
+    margin: 5px;
+  }
+  .flag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 60px;
+  }
+</style>
+</head>
+<body>
+
+<h1>مولّد البطاقات الوطنية</h1>
+<h2>عزنا بطبعنا 🇸🇦</h2>
+
+<input type="text" id="nameInput" placeholder="أدخل اسمك أو رسالتك" />
+<button onclick="generateCard()">إنشاء البطاقة</button>
+<button onclick="downloadAllCards()">حفظ كل البطاقات كصور</button>
+
+<div class="cards-container" id="cardsContainer">
+  <!-- البطاقات ستظهر هنا -->
+</div>
+
+<!-- مكتبة لتحويل HTML إلى صورة -->
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<script>
+function generateCard() {
+  const userInput = document.getElementById("nameInput").value.trim() || "مرحباً بك!";
+
+  const card = document.createElement("div");
+  card.className = "card";
+
+  card.innerHTML = `
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/0d/Flag_of_Saudi_Arabia.svg" class="flag" />
+    <h2>عزنا بطبعنا</h2>
+    <h2>${userInput}</h2>
+  `;
+
+  const container = document.getElementById("cardsContainer");
+  container.appendChild(card);
+
+  // إضافة تأثير دخول تدريجي
+  setTimeout(() => { card.classList.add("show"); }, 50);
+
+  document.getElementById("nameInput").value = "";
+}
+
+function downloadAllCards() {
+  const cards = document.querySelectorAll(".card");
+  cards.forEach((card, index) => {
+    html2canvas(card).then(canvas => {
+      const link = document.createElement('a');
+      link.download = `national_card_${index + 1}.png`;
+      link.href = canvas.toDataURL();
+      link.click();
+    });
+  });
+}
+</script>
+
+</body>
+</html>
